@@ -3,599 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Core Strategy · Da estratégia à execução, em todas as áreas-chave</title>
-<meta name="claude:search" content="Site institucional da Core Strategy, consultoria de gestão 360 com dados e IA para empresas de dono e investidas. Apresenta a abordagem, o produto Core Strategy 360 em quatro formatos, as dez áreas do diagnóstico, o fee de meta, o perfil de cliente e os seis sócios com foto e bio. Página única em português com navegação por âncoras e seletor de objetivo no topo. Versão de validação interna.">
-<meta name="description" content="Core Strategy 360: gestão inteligente com dados e IA para empresas de dono e investidas. Diagnóstico nas dez áreas-chave, até três prioridades por ciclo, acompanhamento mensal e fee ligado à meta do acionista.">
-<meta name="robots" content="noindex, nofollow"> <!-- remover quando o site for público -->
-<meta name="color-scheme" content="light">
-<meta property="og:title" content="Core Strategy · Da estratégia à execução, em todas as áreas-chave">
-<meta property="og:description" content="Gestão inteligente com dados e IA para empresas de dono e investidas. Ganhamos mais quando você atinge a meta.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://corestrategy360.com.br/">
+<title>Core Strategy 360 — site v3 (versão final)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-/* ==========================================================
-   CORE STRATEGY · tokens
-   Paleta: azul-petróleo profundo + off-white quente + cobre.
-   Troque aqui quando a identidade visual (logomarca) for escolhida.
-   ========================================================== */
-:root{
-  --ink:#14213d;        /* texto principal / fundos escuros */
-  --ink-2:#2b3a5c;
-  --muted:#5f6b85;
-  --paper:#f7f5f0;      /* fundo claro quente */
-  --paper-2:#efebe3;
-  --line:#dcd6ca;
-  --accent:#b5542a;     /* cobre */
-  --accent-2:#e0b08a;
-  --white:#fffdf9;
-  --serif:"EB Garamond",Georgia,serif;
-  --sans:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  --max:1180px;
-  --radius:14px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
-h1{font-size:clamp(2.4rem,5.2vw,4.2rem)}
-h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
-h3{font-size:1.35rem}
-p{margin:0 0 1em}
-em{font-style:italic;color:var(--accent)}
+html,body{margin:0;background:#FFFFFF}
+body{overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-section{padding:96px 0}
-.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
-.lead{font-size:1.2rem;color:var(--ink-2);max-width:62ch}
-.grid{display:grid;gap:22px}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-.g5{grid-template-columns:repeat(5,1fr)}
-@media(max-width:960px){.g3,.g4,.g5{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}section{padding:64px 0}}
-.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-.card h3{margin-top:4px}
-.num{font-family:var(--serif);font-size:1.1rem;color:var(--accent);letter-spacing:.05em}
-.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:.2s}
-.btn.primary{background:var(--ink);color:var(--white)}
-.btn.primary:hover{background:var(--ink-2)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--paper-2)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:.92rem}
-.dark{background:var(--ink);color:var(--paper)}
-.dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:var(--paper)}
-.dark .lead{color:#c9cfdd}
-.dark .eyebrow{color:var(--accent-2)}
-.dark em{color:var(--accent-2)}
-.dark .muted{color:#aeb6c8}
-.muted{color:var(--muted)}
-.small{font-size:.9rem}
-
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-.brand{font-family:var(--serif);font-size:1.45rem;font-weight:600;text-decoration:none;letter-spacing:-.01em}
-.brand span{color:var(--accent)}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
-.nav li a{text-decoration:none;font-size:.95rem;font-weight:500}
-.nav li a.cta{padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--white)}
-.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
-@media(max-width:900px){.nav ul{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);flex-direction:column;padding:18px 24px;border-bottom:1px solid var(--line);gap:16px}.nav ul.open{display:flex}.burger{display:block}}
-
-/* ---------- hero ---------- */
-.hero{padding:120px 0 90px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:60px;align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1 em{color:var(--accent)}
-.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 10px}
-.goal{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.goal h3{font-family:var(--sans);font-size:1rem;font-weight:600;margin-bottom:14px}
-.goal button{display:block;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font:inherit;cursor:pointer;transition:.15s}
-.goal button:hover,.goal button.on{border-color:var(--ink);background:var(--ink);color:var(--white)}
-.goal .answer{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:.95rem;color:var(--ink-2);min-height:64px}
-
-/* ---------- proof strip ---------- */
-.strip{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.strip b{display:block;font-family:var(--serif);font-size:2rem;line-height:1;color:var(--ink)}
-.strip span{font-size:.9rem;color:var(--muted)}
-@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,1fr)}}
-
-/* ---------- steps ---------- */
-.steps{counter-reset:s}
-.step{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
-.step:last-child{border-bottom:1px solid var(--line)}
-.step .n{font-family:var(--serif);font-size:2.2rem;color:var(--accent);line-height:1}
-
-/* ---------- produtos ---------- */
-.journey{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px}
-@media(max-width:960px){.journey{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.journey{grid-template-columns:1fr}}
-.prod{position:relative;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:var(--white);color:var(--ink)}
-.prod p,.prod li{color:var(--ink-2)}
-.prod .tag{color:var(--accent)}
-.prod.entry{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.prod.entry p,.prod.entry li{color:var(--paper)}
-.prod.entry .tag{background:var(--accent);color:#fff}
-.prod .tag{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--paper-2);margin-bottom:12px}
-.prod h3{font-size:1.45rem}
-.prod .dur{font-family:var(--serif);font-size:1.05rem;opacity:.85;margin-bottom:10px}
-.prod ul{padding-left:18px;margin:10px 0 0;font-size:.95rem}
-.prod li{margin-bottom:6px}
-
-/* ---------- frentes ---------- */
-table.frentes{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
-table.frentes th,table.frentes td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-table.frentes th{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--paper-2)}
-table.frentes td:first-child{white-space:nowrap;font-family:var(--serif);font-size:1.05rem}
-table.frentes tr:last-child td{border-bottom:none}
-@media(max-width:700px){table.frentes td:first-child{white-space:normal}}
-
-/* ---------- áreas ---------- */
-.area{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
-.area h3{font-size:1.15rem;margin-bottom:6px}
-.area p{margin:0;font-size:.93rem;color:var(--muted)}
-
-/* ---------- diferenciais / fee ---------- */
-.fee{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-@media(max-width:900px){.fee{grid-template-columns:1fr}}
-.timeline{list-style:none;padding:0;margin:0}
-.timeline li{position:relative;padding:0 0 22px 30px;border-left:2px solid rgba(255,255,255,.25)}
-.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent-2)}
-.timeline b{display:block;font-family:var(--serif);font-size:1.2rem}
-
-/* ---------- para quem ---------- */
-.criteria li{margin-bottom:10px}
-
-/* ---------- sócios ---------- */
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-@media(max-width:960px){.team{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.team{grid-template-columns:1fr}}
-.partner{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.partner .photo{aspect-ratio:1/1;background:linear-gradient(135deg,var(--paper-2),#e4dccf);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;overflow:hidden}
-.partner .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.partner .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.partner h3{margin:0;font-size:1.35rem}
-.partner .role{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.partner .bio{font-size:.95rem;color:var(--ink-2);margin:4px 0 0;flex:1}
-.partner .links{display:flex;gap:14px;margin-top:10px}
-.partner .links a{font-size:.88rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.partner .links svg{width:16px;height:16px;fill:currentColor}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
-.tabs button{font:inherit;font-size:.92rem;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--white);cursor:pointer}
-.tabs button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
-
-/* ---------- parceiros ---------- */
-.partners-ext .card{display:flex;flex-direction:column;gap:6px}
-
-/* ---------- contato ---------- */
-.contact{text-align:center}
-.contact h2{max-width:20ch;margin:0 auto .6em}
-.contact .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-footer{padding:36px 0;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.site-d a:hover{color:#F26A3D}
+.pattern{background:url(pattern.svg) center/100% 100% no-repeat}
+.site-d,.site-m{margin:0 auto}
+.site-d{width:1440px}
+.site-m{width:402px}
+/* Computador: layout de 1440 px. Celular (até 760 px): layout de 402 px. */
+@media (max-width:760px){.site-d{display:none}}
+@media (min-width:761px){.site-m{display:none}}
+/* Quebras só no computador / só no celular */
+@media (max-width:760px){.br-d{display:none}}
+@media (min-width:761px){.br-m{display:none}}
 </style>
 </head>
 <body>
-
-<!-- ============================ HEADER ============================ -->
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">Core <span>Strategy</span></a>
-    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
-    <ul id="menu">
-      <li><a href="#abordagem">Abordagem</a></li>
-      <li><a href="#produto">Core Strategy 360</a></li>
-      <li><a href="#areas">Dez áreas</a></li>
-      <li><a href="#como">Como trabalhamos</a></li>
-      <li><a href="#para-quem">Para quem</a></li>
-      <li><a href="#socios">Sócios</a></li>
-      <li><a class="cta" href="#contato">Agende uma conversa</a></li>
-    </ul>
-  </div>
-</header>
-
-<!-- ============================ HERO ============================ -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">Gestão inteligente · dados e IA · empresas de dono e investidas</div>
-      <h1>Da estratégia à execução, em <em>todas</em> as áreas-chave da empresa.</h1>
-      <p class="lead">A Core Strategy é o parceiro estratégico do acionista. Lemos a empresa inteira — dez áreas, um diagnóstico só —, definimos até três prioridades por ciclo e acompanhamos a execução todo mês. E ganhamos mais quando você atinge a sua meta.</p>
-      <div class="actions">
-        <a class="btn primary" href="#contato">Agende uma conversa</a>
-        <a class="btn ghost" href="#produto">Conheça o Core Strategy 360</a>
-      </div>
-    </div>
-
-    <!-- Seletor de objetivo: muda a resposta abaixo (JS no fim da página) -->
-    <div class="goal" aria-label="O que você mais quer alcançar?">
-      <h3>O que você mais quer alcançar com a sua empresa?</h3>
-      <button data-goal="crescer">Crescer com rentabilidade</button>
-      <button data-goal="margem">Ganhar margem e gerar caixa</button>
-      <button data-goal="distribuir">Distribuir resultado de forma sustentável</button>
-      <button data-goal="transacao">Preparar sucessão, captação ou venda</button>
-      <div class="answer" id="goal-answer">Escolha um objetivo. É por ele que começamos: o seu objetivo vira a hipótese que o diagnóstico vai testar.</div>
-    </div>
-  </div>
+<div class="site-d" id="site-d">
+<div style="width:1440px;display:flex;flex-direction:column;background:#FFFFFF">
+<div style="width:1440px;height:960px;position:relative;overflow:hidden;background:#1B324A;color:#fff;font-family:'Libre Franklin', Arial, sans-serif;-webkit-font-smoothing:antialiased">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:-691px;top:-154px;width:2600px;height:1300px;opacity:.22;pointer-events:none"></div>
+<header style="position:relative;height:72px;border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between">
+<img src="logo.png" alt="Core Strategy 360" style="height:30px;display:block">
+<nav style="display:flex;gap:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-family:'Libre Franklin', Arial, sans-serif"><a href="#abordagem" style="text-decoration:none;color:#C3CAD2">Abordagem</a><a href="#areas" style="text-decoration:none;color:#C3CAD2">Áreas-chave</a><a href="#solucoes" style="text-decoration:none;color:#C3CAD2">Soluções</a><a href="#como" style="text-decoration:none;color:#C3CAD2">Como trabalhamos</a><a href="#paraquem" style="text-decoration:none;color:#C3CAD2">Para quem</a></nav>
+<a href="#contato" style="display:inline-block;padding:14px 24px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;font-family:'Libre Franklin', Arial, sans-serif;background:#F26A3D;color:#fff">Agendar uma conversa</a>
+</div></header>
+<section style="position:relative;max-width:1180px;margin:0 auto;padding:128px 32px 0;box-sizing:border-box">
+<span style="display:block;margin-bottom:22px;font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D;font-family:'Libre Franklin', Arial, sans-serif">Core Strategy 360 · Da estratégia à execução</span>
+<h1 style="margin: 0; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; width: 942px"><span style="font-weight: 700">Diagnóstico 360:</span> <br class="br-d"><span style="font-weight: 500"><span style="font-size: 55px">uma visão integrada de toda </span><span style="font-size: 55px">a empresa para encontrar</span> <span style="font-size: 55px">as alavancas de performance e decidir como organizar, crescer ou expandir.</span></span></h1>
+<p style="margin: 28px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400; font-size: 26px; line-height: 1.4; color: #C3CAD2; width: 942px">Partimos de um diagnóstico completo e integrado do negócio e, com base nos dados, definimos o plano de trabalho e o nível de acompanhamento adequados ao tamanho do desafio e ao objetivo dos investidores e fundadores da empresa.</p>
+<div style="margin-top:44px;display:flex;gap:12px;flex-wrap:wrap"><a href="#contato" style="display:inline-block;padding:14px 24px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;font-family:'Libre Franklin', Arial, sans-serif;background:#F26A3D;color:#fff">Agendar uma conversa</a><a href="#solucoes" style="display:inline-block;padding:14px 24px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;font-family:'Libre Franklin', Arial, sans-serif;border:1.5px solid rgba(255,255,255,.5);color:#fff">Conhecer as soluções</a></div>
 </section>
-
-<!-- ============================ PROOF STRIP ============================ -->
-<div class="strip">
-  <div class="wrap">
-    <div><b>10</b><span>áreas-chave lidas em um único diagnóstico</span></div>
-    <div><b>3</b><span>prioridades por ciclo, no máximo — foco, não lista</span></div>
-    <div><b>7</b><span>frentes no ano 1, cada uma com dono, entregável mensal e número</span></div>
-    <div><b>Meta</b><span>parte da nossa remuneração depende do seu resultado</span></div>
-  </div>
 </div>
-
-<!-- ============================ ABORDAGEM ============================ -->
-<section id="abordagem">
-  <div class="wrap">
-    <div class="eyebrow">Nossa abordagem</div>
-    <h2>O problema raramente está onde parece.</h2>
-    <p class="lead">A equipe executiva tende a enxergar o problema na própria área. Vendas culpa o preço; finanças, o custo; operações, a equipe. A causa quase sempre está na integração entre elas — e é isso que quase nenhuma consultoria olha.</p>
-
-    <div class="steps" style="margin-top:40px">
-      <div class="step"><div class="n">01</div><div><h3>Começamos pelo objetivo do acionista</h3><p>Crescer, ganhar margem, distribuir, suceder, captar ou vender. O objetivo vira hipóteses econômicas testáveis — não uma lista de desejos.</p></div></div>
-      <div class="step"><div class="n">02</div><div><h3>Lemos a empresa inteira, de uma vez</h3><p>Dez áreas-chave, um diagnóstico só, um painel integrado. Dados da empresa, mesmo em planilhas, tratados com IA e validados por sócios com experiência executiva.</p></div></div>
-      <div class="step"><div class="n">03</div><div><h3>Escolhemos até três prioridades por ciclo</h3><p>As prioridades viram indicadores de contrato. Orientamos os seus gestores em <em>como</em> executar, área por área — não executamos por eles.</p></div></div>
-    </div>
-  </div>
+<div id="abordagem" style="width:1440px;min-height:960px;box-sizing:border-box;background:#FFFFFF;color:#1B324A;font-family:'Libre Franklin', Arial, sans-serif;-webkit-font-smoothing:antialiased;padding:104px 0">
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<div style="font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D">ABORDAGEM</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin:14px 0 56px">
+<div style="display:flex;align-items:center;gap:24px">
+<h2 style="margin:0;font-family:'Libre Franklin', Arial, sans-serif;font-size:35px;font-weight:300;line-height:1.15;letter-spacing:.14em;text-transform:uppercase;color:#1B324A">Cada empresa <br class="br-d">tem um objetivo</h2>
+<div aria-hidden="true" style="flex:1;min-width:80px;height:1px;background:#1B324A"></div>
+</div>
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.35; color: #5D6670; text-align: right; width: 416px">É fundamental enxergar o negócio por inteiro: o ponto de partida é um diagnóstico completo e integrado.</p>
+</div>
+<div style="display:grid;grid-template-columns:1.05fr .95fr;gap:72px">
+<div>
+<p style="margin:0 0 17px;font-size:17px;line-height:1.6;color:#1B324A">Os motivos que levam uma liderança a buscar apoio são diversos. Há quem perceba uma dificuldade e suspeite de sua origem; há quem já conheça bem o negócio e deseje mais profundidade; e há quem tenha um objetivo definido, como crescer, ganhar eficiência ou preparar uma nova etapa para a empresa, e precise saber onde concentrar esforços. <span style="font-weight: 700">Em todos os casos, decisões seguras dependem de uma visão completa e fundamentada do negócio.</span></p>
+<p style="margin:0 0 17px;font-size:17px;line-height:1.6;color:#1B324A">Na <span style="font-weight: 700">Core Strategy 360</span>, o ponto de partida é um <span style="font-weight: 700">diagnóstico completo e integrado</span>. Todas as áreas-chave da empresa são analisadas em conjunto e com o mesmo rigor, pois o desempenho do negócio resulta de como elas se relacionam. Essa visão permite identificar com precisão os pontos fortes e os pontos frágeis e, a partir deles, evoluir, avançar ou alcançar o objetivo pretendido.</p>
+<p style="margin:0 0 17px;font-size:17px;line-height:1.6;color:#1B324A">Nossas conclusões se apoiam em método e em dados. Reunimos e conciliamos as informações da empresa, ouvimos os gestores e analisamos o que os números indicam. <span style="font-weight: 700">O resultado é um caminho claro para a decisão: o que fazer e em que ordem.</span></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="border:1px solid #1B324A;border-radius:10px;padding:24px 32px;background:#1B324A">
+<div style="font-size:11.5px;letter-spacing:.2em;color:#F26A3D;font-weight:500;text-transform:uppercase">MÉTODO</div>
+<h3 style="margin:8px 0;font-size:19px;font-weight:600;line-height:1.3;color:#FFFFFF">Um roteiro para cada área-chave</h3>
+<p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)">As perguntas, os dados e o indicador que permitem ler a empresa inteira com o mesmo rigor.</p>
+</div>
+<div style="border:1px solid #1B324A;border-radius:10px;padding:24px 32px;background:#1B324A">
+<div style="font-size:11.5px;letter-spacing:.2em;color:#F26A3D;font-weight:500;text-transform:uppercase">PAINEL INTEGRADO DE DECISÃO</div>
+<h3 style="margin:8px 0;font-size:19px;font-weight:600;line-height:1.3;color:#FFFFFF">Os dados da empresa num único lugar</h3>
+<p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)">Conciliados e organizados. A inteligência artificial analisa e sinaliza; as pessoas decidem. As informações de cada empresa ficam em ambiente próprio e isolado.</p>
+</div>
+<div style="border:1px solid #1B324A;border-radius:10px;padding:24px 32px;background:#1B324A">
+<div style="font-size:11.5px;letter-spacing:.2em;color:#F26A3D;font-weight:500;text-transform:uppercase">ACOMPANHAMENTO</div>
+<h3 style="margin:8px 0;font-size:19px;font-weight:600;line-height:1.3;color:#FFFFFF">Um ritmo com a liderança</h3>
+<p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)">Semanal, mensal e trimestral, para que as prioridades virem decisões e as decisões virem resultado, com correção de rota sempre que necessário.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="areas" style="width:1440px;min-height:1380px;background:#FFFFFF;color:#1B324A;font-family:'Libre Franklin', Arial, sans-serif;-webkit-font-smoothing:antialiased">
+<div style="position:relative;overflow:hidden;background:#1B324A;color:#FFFFFF;padding:96px 0">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:40px;top:-330px;width:1800px;height:900px;opacity:.25;pointer-events:none"></div>
+<div style="position:relative;max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<div style="font-family:'Libre Franklin', Arial, sans-serif;font-size:32px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;line-height:1.2">Áreas-chave</div>
+<div style="font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-size:21px;color:#C3CAD2;margin-top:6px">Doze áreas, analisadas em conjunto, em torno do objetivo da empresa</div>
+</div>
+</div>
+<div style="padding:104px 0">
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin:0 0 56px">
+<div style="display:flex;align-items:center;gap:24px">
+<h2 style="margin:0;font-family:'Libre Franklin', Arial, sans-serif;font-size:35px;font-weight:300;line-height:1.15;letter-spacing:.14em;text-transform:uppercase;color:#1B324A">INTEGRAÇÃO 360</h2>
+<div aria-hidden="true" style="flex:1;min-width:80px;height:1px;background:#1B324A"></div>
+</div>
+<p style="margin:0;width:480px;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-size:20px;line-height:1.35;color:#5D6670;text-align:right">O desempenho do negócio resulta de como as áreas se relacionam. O diagnóstico percorre todas com o mesmo rigor; o peso de cada uma é dimensionado conforme o setor e o objetivo.</p>
+</div>
+<div role="img" aria-label="Mandala 360: doze áreas-chave em quatro quadrantes, em torno do objetivo da empresa" style="position:relative;width:1116px;height:725px;margin:0 auto">
+<svg aria-hidden="true" viewBox="462.3 302.0 275.3 116.3" style="position:absolute;left:430.0px;top:178.6px;width:256.0px;height:108.1px;overflow:visible" xmlns="http://www.w3.org/2000/svg"><defs><path id="arcq0" d="M503.6 385.1 A150.0 150.0 0 0 1 696.4 385.1"></path></defs><path d="M464.26 358.61 A196 196 0 0 1 735.74 358.61 L679.15 415.20 A116 116 0 0 0 520.85 415.20 Z" fill="#9EA3A9"></path><text font-size="15" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#arcq0" startOffset="50%" text-anchor="middle">DIREÇÃO</textPath></text></svg>
+<svg aria-hidden="true" viewBox="681.7 362.3 116.3 275.3" style="position:absolute;left:634.0px;top:234.7px;width:108.1px;height:256.0px;overflow:visible" xmlns="http://www.w3.org/2000/svg"><defs><path id="arcq1" d="M714.9 403.6 A150.0 150.0 0 0 1 714.9 596.4"></path></defs><path d="M741.39 364.26 A196 196 0 0 1 741.39 635.74 L684.80 579.15 A116 116 0 0 0 684.80 420.85 Z" fill="#5D6670"></path><text font-size="15" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#arcq1" startOffset="50%" text-anchor="middle">MERCADO</textPath></text></svg>
+<svg aria-hidden="true" viewBox="462.3 581.7 275.3 116.3" style="position:absolute;left:430.0px;top:438.7px;width:256.0px;height:108.1px;overflow:visible" xmlns="http://www.w3.org/2000/svg"><defs><path id="arcq2" d="M495.9 624.1 A162.0 162.0 0 0 0 704.1 624.1"></path></defs><path d="M735.74 641.39 A196 196 0 0 1 464.26 641.39 L520.85 584.80 A116 116 0 0 0 679.15 584.80 Z" fill="#9EA3A9"></path><text font-size="15" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#arcq2" startOffset="50%" text-anchor="middle">OPERAÇÃO</textPath></text></svg>
+<svg aria-hidden="true" viewBox="402.0 362.3 116.3 275.3" style="position:absolute;left:373.9px;top:234.7px;width:108.1px;height:256.0px;overflow:visible" xmlns="http://www.w3.org/2000/svg"><defs><path id="arcq3" d="M485.1 596.4 A150.0 150.0 0 0 1 485.1 403.6"></path></defs><path d="M458.61 635.74 A196 196 0 0 1 458.61 364.26 L515.20 420.85 A116 116 0 0 0 515.20 579.15 Z" fill="#5D6670"></path><text font-size="15" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#arcq3" startOffset="50%" text-anchor="middle">SUSTENTAÇÃO</textPath></text></svg>
+<div style="position:absolute;left:461.3px;top:266.0px;width:193.4px;height:193.4px;border-radius:50%;background:#F26A3D;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#FFFFFF"><div style="font-size: 24px; font-weight: 700; line-height: 1.25">OBJETIVO</div><div style="margin-top: 10px; padding: 4px 10px; border: 1.5px solid #FFFFFF; border-radius: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .13em; width: 113px; height: 28px">DADOS · PRIORIDADES</div></div>
+<div aria-hidden="true" style="position:absolute;left:463.1px;top:198.4px;width:13.0px;height:0;border-top:2px dashed #9EA3A9;transform:rotate(-120.0deg);transform-origin:0 0"></div>
+<img src="icons/estrategia.png" alt="Estratégia Corporativa" style="position:absolute;left:385.7px;top:101.2px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:153.3px;top:123.2px;width:230px;text-align:right"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Estratégia Corporativa</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Objetivo dos acionistas e prioridades do negócio.</div></div>
+<div aria-hidden="true" style="position:absolute;left:558.0px;top:173.0px;width:13.0px;height:0;border-top:2px dashed #9EA3A9;transform:rotate(-90.0deg);transform-origin:0 0"></div>
+<img src="icons/capital.png" alt="Capital e Acionistas" style="position:absolute;left:507.5px;top:68.5px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:443.0px;top:11.1px;width:230px;text-align:center"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Capital e Acionistas</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Geração de valor, caixa e preparação para novas etapas.</div></div>
+<div aria-hidden="true" style="position:absolute;left:652.9px;top:198.4px;width:13.0px;height:0;border-top:2px dashed #9EA3A9;transform:rotate(-60.0deg);transform-origin:0 0"></div>
+<img src="icons/governanca.png" alt="Governança e Riscos" style="position:absolute;left:629.3px;top:101.2px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:732.7px;top:123.2px;width:230px;text-align:left"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Governança e Riscos</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Decisões, controles, riscos e uso responsável de dados e IA.</div></div>
+<div aria-hidden="true" style="position:absolute;left:722.3px;top:267.8px;width:13.0px;height:0;border-top:2px dashed #5D6670;transform:rotate(-30.0deg);transform-origin:0 0"></div>
+<img src="icons/marketing.png" alt="Marketing" style="position:absolute;left:718.5px;top:190.4px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:821.9px;top:212.4px;width:230px;text-align:left"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Marketing</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Conquista de clientes e retorno do investimento.</div></div>
+<div aria-hidden="true" style="position:absolute;left:747.7px;top:362.7px;width:13.0px;height:0;border-top:2px dashed #5D6670;transform:rotate(0.0deg);transform-origin:0 0"></div>
+<img src="icons/vendas.png" alt="Vendas" style="position:absolute;left:751.2px;top:312.2px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:854.6px;top:334.2px;width:230px;text-align:left"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Vendas</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Receita, conversão e canais.</div></div>
+<div aria-hidden="true" style="position:absolute;left:722.3px;top:457.6px;width:13.0px;height:0;border-top:2px dashed #5D6670;transform:rotate(30.0deg);transform-origin:0 0"></div>
+<img src="icons/clientes.png" alt="Clientes" style="position:absolute;left:718.5px;top:434.0px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:821.9px;top:456.0px;width:230px;text-align:left"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Clientes</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Satisfação, retenção e recorrência.</div></div>
+<div aria-hidden="true" style="position:absolute;left:652.9px;top:527.0px;width:13.0px;height:0;border-top:2px dashed #9EA3A9;transform:rotate(60.0deg);transform-origin:0 0"></div>
+<img src="icons/produto.png" alt="Produto" style="position:absolute;left:629.3px;top:523.2px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:732.7px;top:545.2px;width:230px;text-align:left"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Produto</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Portfólio, preço e rentabilidade.</div></div>
+<div aria-hidden="true" style="position:absolute;left:558.0px;top:552.4px;width:13.0px;height:0;border-top:2px dashed #9EA3A9;transform:rotate(90.0deg);transform-origin:0 0"></div>
+<img src="icons/operacoes.png" alt="Operações" style="position:absolute;left:507.5px;top:555.9px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:443.0px;top:657.3px;width:230px;text-align:center"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Operações</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Capacidade, produtividade e qualidade.</div></div>
+<div aria-hidden="true" style="position:absolute;left:463.1px;top:527.0px;width:13.0px;height:0;border-top:2px dashed #9EA3A9;transform:rotate(120.0deg);transform-origin:0 0"></div>
+<img src="icons/suprimentos.png" alt="Suprimentos e Cadeia" style="position:absolute;left:385.7px;top:523.2px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:153.3px;top:545.2px;width:230px;text-align:right"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Suprimentos e Cadeia</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Insumos, fornecedores e logística.</div></div>
+<div aria-hidden="true" style="position:absolute;left:393.7px;top:457.6px;width:13.0px;height:0;border-top:2px dashed #5D6670;transform:rotate(150.0deg);transform-origin:0 0"></div>
+<img src="icons/pessoas.png" alt="Pessoas" style="position:absolute;left:296.5px;top:434.0px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:64.1px;top:456.0px;width:230px;text-align:right"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Pessoas</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Estrutura, equipe e remuneração.</div></div>
+<div aria-hidden="true" style="position:absolute;left:368.3px;top:362.7px;width:13.0px;height:0;border-top:2px dashed #5D6670;transform:rotate(180.0deg);transform-origin:0 0"></div>
+<img src="icons/financas.png" alt="Finanças" style="position:absolute;left:263.8px;top:312.2px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:31.4px;top:334.2px;width:230px;text-align:right"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Finanças</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Resultado, caixa, orçamento e projeções.</div></div>
+<div aria-hidden="true" style="position:absolute;left:393.7px;top:267.8px;width:13.0px;height:0;border-top:2px dashed #5D6670;transform:rotate(-150.0deg);transform-origin:0 0"></div>
+<img src="icons/tecnologia.png" alt="Tecnologia, Dados e IA" style="position:absolute;left:296.5px;top:190.4px;width:104.7px;height:104.7px;display:block">
+<div style="position:absolute;left:64.1px;top:212.4px;width:230px;text-align:right"><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.2">Tecnologia, Dados e IA</div><div style="font-size:13.5px;color:#5D6670;line-height:1.35;margin-top:2px">Sistemas, dados, automação e governança da IA.</div></div>
+</div>
+</div>
+</div>
+</div>
+<div id="solucoes" style="width:1440px;min-height:1600px;background:#FFFFFF;color:#1B324A;font-family:'Libre Franklin', Arial, sans-serif;-webkit-font-smoothing:antialiased">
+<div style="position:relative;overflow:hidden;background:#1B324A;color:#FFFFFF;padding:96px 0">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:40px;top:-330px;width:1800px;height:900px;opacity:.25;pointer-events:none"></div>
+<div style="position:relative;max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<div style="font-family:'Libre Franklin', Arial, sans-serif;font-size:32px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;line-height:1.2">Soluções</div>
+<div style="font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-size:21px;color:#C3CAD2;margin-top:6px">Quatro soluções a partir do diagnóstico integrado; cada uma incorpora a anterior</div>
+</div>
+</div>
+<div style="padding:104px 0">
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<h2 style="margin: 0; width: 1116px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; color: #1B324A">Soluções para cada necessidade, <br class="br-d">a partir de um diagnóstico integrado</h2>
+<p style="margin: 18px 0 0; width: 1116px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.4; color: #5D6670">Oferecemos quatro soluções, e a empresa contrata aquela que melhor corresponde ao seu desafio e ao seu objetivo. Todas partem do diagnóstico integrado, e cada solução incorpora a anterior. O escopo do trabalho e o nível de acompanhamento são dimensionados conforme a natureza e o porte do desafio de cada empresa.</p>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;column-gap:16px;margin-top:48px">
+<div style="display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;background:#FFFFFF;border:1px solid #C3CAD2;border-radius:10px;padding:0 24px 28px;overflow:hidden">
+<div>
+<div style="margin:0 -24px 22px;background:#F26A3D;color:#FFFFFF;padding:14px 24px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 1</div>
+<h3 style="margin:8px 0 12px;font-family:'Libre Franklin', Arial, sans-serif;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Diagnóstico Integrado 360</h3>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#5D6670">Compreendemos o negócio, reunimos e conciliamos os dados, entrevistamos os gestores e analisamos as áreas-chave de forma integrada. O resultado é uma visão completa da empresa, com indicadores de partida, causas dos desafios e prioridades fundamentadas.</p>
+</div>
+<ul style="margin:0;padding:14px 0 0;align-self:start;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Leitura integrada das doze áreas-chave</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Qualidade e confiabilidade de cada bloco de dados</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Prioridades fundamentadas e indicadores de partida</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Orçamento do ano seguinte em cenários</span></li></ul>
+</div>
+<div style="display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;background:#FFFFFF;border:1px solid #C3CAD2;border-radius:10px;padding:0 24px 28px;overflow:hidden">
+<div>
+<div style="margin:0 -24px 22px;background:#F26A3D;color:#FFFFFF;padding:14px 24px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 2</div>
+<h3 style="margin:8px 0 12px;font-family:'Libre Franklin', Arial, sans-serif;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Plano Estratégico</h3>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#5D6670">A partir do diagnóstico integrado, construímos o plano de trabalho em conjunto com a liderança da empresa. Definimos as principais iniciativas, os objetivos e os prazos, com responsáveis e critérios claros.</p>
+</div>
+<ul style="margin:0;padding:14px 0 0;align-self:start;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Iniciativas organizadas por frente, com um responsável e um indicador cada</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Metas definidas em faixas e refinadas com os primeiros resultados</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Plano apresentado e validado com a liderança</span></li></ul>
+</div>
+<div style="display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;background:#FFFFFF;border:2px solid #F26A3D;border-radius:10px;padding:0 24px 28px;overflow:hidden">
+<div>
+<div style="margin:0 -24px 22px;background:#F26A3D;color:#FFFFFF;padding:14px 24px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 3</div>
+<h3 style="margin:8px 0 12px;font-family:'Libre Franklin', Arial, sans-serif;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Acompanhamento da Rota</h3>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#1B324A">Além do plano, acompanhamos a evolução por meio de uma rotina semanal e mensal, relatórios periódicos e correção de rota sempre que necessário, mantendo as iniciativas alinhadas aos objetivos.</p>
+</div>
+<ul style="margin:0;padding:14px 0 0;align-self:start;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Reuniões semanais e mensais com a liderança</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Painel integrado atualizado todo mês</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Relatório trimestral para o conselho</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Revisão de escopo a cada etapa</span></li></ul>
+</div>
+<div style="display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;background:#FFFFFF;border:1px solid #C3CAD2;border-radius:10px;padding:0 24px 28px;overflow:hidden">
+<div>
+<div style="margin:0 -24px 22px;background:#F26A3D;color:#FFFFFF;padding:14px 24px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 4</div>
+<h3 style="margin:8px 0 12px;font-family:'Libre Franklin', Arial, sans-serif;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Metas e Resultados</h3>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#5D6670">É o nosso nível mais próximo de envolvimento. Definimos as metas em conjunto e vinculamos parte da nossa remuneração aos resultados alcançados, segundo critérios de medição combinados previamente.</p>
+</div>
+<ul style="margin:0;padding:14px 0 0;align-self:start;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Metas e critérios de medição acordados por escrito</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Apuração periódica com base nos dados conciliados</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Interesses alinhados ao objetivo da empresa</span></li></ul>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px"><div style="border-top:3px solid #F26A3D;padding-top:14px"><div style="font-family:'Libre Franklin', Arial, sans-serif;font-size:20px;font-weight:600;color:#1B324A;margin-bottom:6px">Organizar</div><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Controle, fechamento confiável e as primeiras alavancas em movimento.</p></div><div style="border-top:3px solid #F26A3D;padding-top:14px"><div style="font-family:'Libre Franklin', Arial, sans-serif;font-size:20px;font-weight:600;color:#1B324A;margin-bottom:6px">Acelerar</div><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Ocupar a capacidade existente com margem, antes de investir em nova estrutura.</p></div><div style="border-top:3px solid #F26A3D;padding-top:14px"><div style="font-family:'Libre Franklin', Arial, sans-serif;font-size:20px;font-weight:600;color:#1B324A;margin-bottom:6px">Expandir</div><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Novas praças, novos serviços ou uma nova etapa societária, preparada com antecedência.</p></div></div>
+</div>
+</div>
+</div>
+<div id="como" style="width:1440px;min-height:820px;box-sizing:border-box;background:#1B324A;color:#FFFFFF;font-family:'Libre Franklin', Arial, sans-serif;-webkit-font-smoothing:antialiased;padding:104px 0">
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<div style="font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D">Como trabalhamos</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin:14px 0 56px">
+<div style="display:flex;align-items:center;gap:24px">
+<h2 style="margin:0;font-family:'Libre Franklin', Arial, sans-serif;font-size:35px;font-weight:300;line-height:1.15;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF">Um ciclo mensal <br class="br-d">de decisão</h2>
+<div aria-hidden="true" style="flex:1;min-width:80px;height:1px;background:#FFFFFF"></div>
+</div>
+<p style="margin:0;width:440px;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-size:20px;line-height:1.35;color:#C3CAD2;text-align:right">A inteligência artificial reúne, concilia e analisa os dados. As decisões continuam com a liderança da empresa, com o nosso apoio, em reuniões com ritmo definido.</p>
+</div>
+<div style="display:grid;grid-template-columns:0.96fr 1.11fr 1.02fr 1.07fr 1.07fr 0.77fr;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25)">
+<div style="padding:28px 20px 28px 0;margin-right:20px;border-right:1px solid rgba(255,255,255,.15)"><div style="font-size:32px;font-weight:700;line-height:1;color:#F26A3D">1</div><div style="margin:12px 0 6px;font-family:'Libre Franklin', Arial, sans-serif;font-size:15px;font-weight:600;color:#FFFFFF">Dados da empresa</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#C3CAD2">Resultado, vendas, custos, capacidade, pessoas e caixa, reunidos num só lugar.</p></div>
+<div style="padding:28px 20px 28px 0;margin-right:20px;border-right:1px solid rgba(255,255,255,.15)"><div style="font-size:32px;font-weight:700;line-height:1;color:#F26A3D">2</div><div style="margin:12px 0 6px;font-family:'Libre Franklin', Arial, sans-serif;font-size:15px;font-weight:600;color:#FFFFFF">Qualidade dos dados</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#C3CAD2">Cada bloco é conciliado e classificado quanto à sua confiabilidade antes de sustentar uma conclusão.</p></div>
+<div style="padding:28px 20px 28px 0;margin-right:20px;border-right:1px solid rgba(255,255,255,.15)"><div style="font-size:32px;font-weight:700;line-height:1;color:#F26A3D">3</div><div style="margin:12px 0 6px;font-family:'Libre Franklin', Arial, sans-serif;font-size:15px;font-weight:600;color:#FFFFFF">Um indicador por área</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#C3CAD2">Cada área-chave entra no painel com um número definido, com fonte e periodicidade.</p></div>
+<div style="padding:28px 20px 28px 0;margin-right:20px;border-right:1px solid rgba(255,255,255,.15)"><div style="font-size:32px;font-weight:700;line-height:1;color:#F26A3D">4</div><div style="margin:12px 0 6px;font-family:'Libre Franklin', Arial, sans-serif;font-size:15px;font-weight:600;color:#FFFFFF">Painel integrado</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#C3CAD2">As prioridades e os indicadores de controle, visíveis à liderança entre as reuniões.</p></div>
+<div style="padding:28px 20px 28px 0;margin-right:20px;border-right:1px solid rgba(255,255,255,.15)"><div style="font-size:32px;font-weight:700;line-height:1;color:#F26A3D">5</div><div style="margin:12px 0 6px;font-family:'Libre Franklin', Arial, sans-serif;font-size:15px;font-weight:600;color:#FFFFFF">Reunião de decisão</div><p style="margin:0;font-size:13.5px;line-height:1.55;color:#C3CAD2">Todo mês, com a liderança e os acionistas: o que os dados indicam e o que decidir.</p></div>
+<div style="padding:28px 0;border-right:0"><div style="font-size:32px;font-weight:700;line-height:1;color:#F26A3D">6</div><div style="margin:12px 0 6px;font-family:'Libre Franklin', Arial, sans-serif;font-size:15px;font-weight:600;color:#FFFFFF">Decisão registrada</div><p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #C3CAD2; width: 147px">Responsável, prazo e indicador. O histórico de decisões fica com a empresa.</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px">
+<div><div style="font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D;font-weight:500;margin-bottom:10px">Dados em ambiente próprio</div><p style="margin:0;font-size:15px;line-height:1.6;color:#C3CAD2">As informações de cada empresa ficam isoladas, com acesso por função e regras de retenção definidas em contrato.</p></div>
+<div><div style="font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D;font-weight:500;margin-bottom:10px">IA com decisão humana</div><p style="margin:0;font-size:15px;line-height:1.6;color:#C3CAD2">A inteligência artificial analisa, organiza e sinaliza. Toda recomendação passa por quem conhece o negócio antes de chegar à liderança.</p></div>
+<div><div style="font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D;font-weight:500;margin-bottom:10px">Sem promessa de resultado financeiro</div><p style="margin:0;font-size:15px;line-height:1.6;color:#C3CAD2">Nosso compromisso é com o método, o ritmo e a qualidade da decisão. As metas são definidas em conjunto e medidas por critérios combinados.</p></div>
+</div>
+</div>
+</div>
+<div id="paraquem" style="width:1440px;min-height:780px;box-sizing:border-box;background:#FFFFFF;color:#1B324A;font-family:'Libre Franklin', Arial, sans-serif;-webkit-font-smoothing:antialiased;padding:104px 0">
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+<div style="font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D">Para quem</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin:14px 0 56px">
+<div style="display:flex;align-items:center;gap:24px">
+<h2 style="margin:0;font-family:'Libre Franklin', Arial, sans-serif;font-size:35px;font-weight:300;line-height:1.15;letter-spacing:.14em;text-transform:uppercase;color:#1B324A">Empresas <br class="br-d">de fundadores <br class="br-d">e investidas</h2>
+<div aria-hidden="true" style="flex:1;min-width:80px;height:1px;background:#1B324A"></div>
+</div>
+<p style="margin:0;width:440px;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-size:20px;line-height:1.35;color:#5D6670;text-align:right">Trabalhamos com empresas em que a decisão está ao alcance de quem nos recebe, e que estão dispostas a compartilhar seus dados para enxergar o negócio por inteiro.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px">
+<div style="border-top:1px solid #C3CAD2;padding:22px 0 28px"><h3 style="margin:0 0 8px;font-family:'Libre Franklin', Arial, sans-serif;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Empresas de fundadores</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Negócios em crescimento, com decisões concentradas na liderança, que buscam organizar a casa, ganhar margem, distribuir resultado ou preparar a sucessão.</p></div>
+<div style="border-top:1px solid #C3CAD2;padding:22px 0 28px"><h3 style="margin:0 0 8px;font-family:'Libre Franklin', Arial, sans-serif;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Empresas investidas</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Companhias com participação de fundos ou investidores, que precisam de um plano com indicadores claros, acompanhamento mensal e um histórico de decisões preparado para a próxima etapa.</p></div>
+<div style="border-top:1px solid #C3CAD2;padding:22px 0 28px"><h3 style="margin:0 0 8px;font-family:'Libre Franklin', Arial, sans-serif;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Setores</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">O método é o mesmo para qualquer setor; o que muda é o peso de cada área-chave. Nosso histórico está principalmente em saúde, varejo e tecnologia, com experiência também em software, distribuição e mercado de capitais.</p></div>
+<div style="border-top:1px solid #C3CAD2;padding:22px 0 28px"><h3 style="margin:0 0 8px;font-family:'Libre Franklin', Arial, sans-serif;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Objetivo</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Crescer, ganhar margem, distribuir resultado, preparar a sucessão, captar ou vender. Cada empresa tem um objetivo, e partimos dele.</p></div>
+</div>
+</div>
+</div>
+<div id="contato" style="width:1440px;min-height:780px;background:#FFFFFF;color:#1B324A;font-family:'Libre Franklin', Arial, sans-serif;-webkit-font-smoothing:antialiased">
+<div style="position:relative;overflow:hidden;background:#1B324A;color:#FFFFFF;padding:120px 0 100px;text-align:center">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:150px;top:-120px;width:1800px;height:900px;opacity:.2;pointer-events:none"></div>
+<div style="position:relative;max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center">
+<div style="font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#F26A3D">Contato</div>
+<h2 style="margin:20px 0 0;width:942px;max-width:100%;font-family:'Libre Franklin', Arial, sans-serif;font-size:38px;font-weight:600;line-height:1.2;color:#FFFFFF">Converse com a Core Strategy 360 <br class="br-d">e entenda como um diagnóstico integrado <br class="br-d">pode apoiar as decisões da sua empresa</h2>
+<p style="margin:22px 0 0;width:640px;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-size:22px;line-height:1.4;color:#C3CAD2">Conheça o potencial do nosso trabalho em uma conversa inicial sobre o objetivo da sua empresa e o que os dados já indicam.</p>
+<a href="mailto:contato@corestrategy360.com.br" style="margin-top:40px;display:inline-block;padding:14px 24px;border-radius:4px;background:#F26A3D;color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:none">Agendar uma conversa</a>
+<p style="margin:18px 0 0;font-size:15px;color:#C3CAD2">contato@corestrategy360.com.br</p>
+<img src="logo.png" alt="Core Strategy 360" style="height:34px;display:block;margin-top:72px">
+</div>
+</div>
+<div style="border-top:1px solid #C3CAD2;padding:26px 0">
+<div style="max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#5D6670">
+<span>© 2026 Core Strategy 360</span><span>contato@corestrategy360.com.br</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="site-m" id="site-m">
+<div style="width:402px;overflow:hidden;background:#FFFFFF;color:#1B324A;font-family:'Libre Franklin',Arial,sans-serif;-webkit-font-smoothing:antialiased">
+<div style="position:relative;overflow:hidden;background:#1B324A;color:#FFFFFF">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:-330px;top:-40px;width:1100px;height:550px;opacity:.22;pointer-events:none"></div>
+<header style="position:relative;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.08)">
+<img src="logo.png" alt="Core Strategy 360" style="height:24px;display:block">
+<button type="button" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-m" style="width:44px;height:44px;margin-right:-10px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</header>
+<nav id="menu-m" hidden style="position:absolute;top:64px;left:0;right:0;z-index:5;background:#1B324A;border-bottom:1px solid rgba(255,255,255,.12);padding:4px 24px 12px;box-shadow:0 12px 24px rgba(0,0,0,.25)"><a href="#abordagem" style="display:block;padding:15px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#C3CAD2">Abordagem</a><a href="#areas" style="display:block;padding:15px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#C3CAD2">Áreas-chave</a><a href="#solucoes" style="display:block;padding:15px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#C3CAD2">Soluções</a><a href="#como" style="display:block;padding:15px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#C3CAD2">Como trabalhamos</a><a href="#paraquem" style="display:block;padding:15px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#C3CAD2">Para quem</a><a href="#contato" style="display:block;margin-top:8px;text-align:center;padding:14px 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;background:#F26A3D;color:#FFFFFF">Agendar uma conversa</a></nav>
+<section style="position:relative;padding:56px 24px 64px">
+<div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;margin-bottom:18px">Core Strategy 360 · Da estratégia à execução</div>
+<h1 style="margin:0;font-family:'Libre Franklin',Arial,sans-serif;font-size:31px;font-weight:500;line-height:1.18;letter-spacing:-.01em"><strong style="font-weight: 700">Diagnóstico 360:</strong> <br class="br-m">uma visão integrada de toda a empresa para encontrar as alavancas de performance e decidir como organizar, crescer ou expandir.</h1>
+<p style="margin:22px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;line-height:1.4;color:#C3CAD2">Partimos de um diagnóstico completo e integrado do negócio e, com base nos dados, definimos o plano de trabalho e o nível de acompanhamento adequados ao tamanho do desafio e ao objetivo dos investidores e fundadores da empresa.</p>
+<div style="margin-top:32px;display:flex;flex-direction:column;gap:12px"><a href="#contato" style="display:block;text-align:center;padding:15px 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;background:#F26A3D;color:#FFFFFF">Agendar uma conversa</a><a href="#solucoes" style="display:block;text-align:center;padding:15px 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);color:#FFFFFF">Conhecer as soluções</a></div>
+</section>
+</div>
+<section id="abordagem" style="background:#FFFFFF;padding:64px 24px">
+<div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;margin-bottom:12px">Abordagem</div><h2 style="margin:0;font-family:'Libre Franklin',Arial,sans-serif;font-size:25px;font-weight:300;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:#1B324A">Cada empresa <br class="br-m">tem um objetivo</h2>
+<div aria-hidden="true" style="width:64px;height:2px;background:#F26A3D;margin:18px 0"></div>
+<p style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.35;color:#5D6670">É fundamental enxergar o negócio por inteiro: o ponto de partida é um diagnóstico completo e integrado.</p>
+<div style="margin-top:32px"><p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#1B324A">Os motivos que levam uma liderança a buscar apoio são diversos. Há quem perceba uma dificuldade e suspeite de sua origem; há quem já conheça bem o negócio e deseje mais profundidade; e há quem tenha um objetivo definido, como crescer, ganhar eficiência ou preparar uma nova etapa para a empresa, e precise saber onde concentrar esforços. <strong style="font-weight:700">Em todos os casos, decisões seguras dependem de uma visão completa e fundamentada do negócio.</strong></p><p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#1B324A">Na <strong style="font-weight:700">Core Strategy 360</strong>, o ponto de partida é um <strong style="font-weight:700">diagnóstico completo e integrado</strong>. Todas as áreas-chave da empresa são analisadas em conjunto e com o mesmo rigor, pois o desempenho do negócio resulta de como elas se relacionam. Essa visão permite identificar com precisão os pontos fortes e os pontos frágeis e, a partir deles, evoluir, avançar ou alcançar o objetivo pretendido.</p><p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#1B324A">Nossas conclusões se apoiam em método e em dados. Reunimos e conciliamos as informações da empresa, ouvimos os gestores e analisamos o que os números indicam. <strong style="font-weight:700">O resultado é um caminho claro para a decisão: o que fazer e em que ordem.</strong></p></div>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px"><div style="background:#1B324A;border-radius:10px;padding:22px 22px"><div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;font-weight:500">MÉTODO</div><h3 style="margin:8px 0;font-size:18px;font-weight:600;line-height:1.3;color:#FFFFFF">Um roteiro para cada área-chave</h3><p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)">As perguntas, os dados e o indicador que permitem ler a empresa inteira com o mesmo rigor.</p></div><div style="background:#1B324A;border-radius:10px;padding:22px 22px"><div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;font-weight:500">PAINEL INTEGRADO DE DECISÃO</div><h3 style="margin:8px 0;font-size:18px;font-weight:600;line-height:1.3;color:#FFFFFF">Os dados da empresa num único lugar</h3><p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)">Conciliados e organizados. A inteligência artificial analisa e sinaliza; as pessoas decidem. As informações de cada empresa ficam em ambiente próprio e isolado.</p></div><div style="background:#1B324A;border-radius:10px;padding:22px 22px"><div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;font-weight:500">ACOMPANHAMENTO</div><h3 style="margin:8px 0;font-size:18px;font-weight:600;line-height:1.3;color:#FFFFFF">Um ritmo com a liderança</h3><p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85)">Semanal, mensal e trimestral, para que as prioridades virem decisões e as decisões virem resultado, com correção de rota sempre que necessário.</p></div></div>
+</section>
+<div style="position:relative;overflow:hidden;background:#1B324A;color:#FFFFFF;padding:48px 24px">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:-60px;top:-190px;width:760px;height:380px;opacity:.25;pointer-events:none"></div>
+<div style="position:relative;font-size:24px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;line-height:1.2">Áreas-chave</div>
+<div style="position:relative;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:#C3CAD2;margin-top:8px">Doze áreas, analisadas em conjunto, em torno do objetivo da empresa</div>
+</div>
+<section id="areas" style="background:#FFFFFF;padding:64px 24px">
+<h2 style="margin:0;font-family:'Libre Franklin',Arial,sans-serif;font-size:25px;font-weight:300;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:#1B324A">INTEGRAÇÃO 360</h2>
+<div aria-hidden="true" style="width:64px;height:2px;background:#F26A3D;margin:18px 0"></div>
+<p style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.35;color:#5D6670">O desempenho do negócio resulta de como as áreas se relacionam. O diagnóstico percorre todas com o mesmo rigor; o peso de cada uma é dimensionado conforme o setor e o objetivo.</p>
+<div style="margin-top:36px"><svg viewBox="396 296 408 408" role="img" aria-label="Mandala 360: quatro quadrantes em torno do objetivo da empresa" style="width:300px;height:300px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><defs><path id="marc0" d="M503.6 385.1 A150.0 150.0 0 0 1 696.4 385.1"></path><path id="marc1" d="M714.9 403.6 A150.0 150.0 0 0 1 714.9 596.4"></path><path id="marc2" d="M495.9 624.1 A162.0 162.0 0 0 0 704.1 624.1"></path><path id="marc3" d="M485.1 596.4 A150.0 150.0 0 0 1 485.1 403.6"></path></defs><path d="M464.26 358.61 A196 196 0 0 1 735.74 358.61 L679.15 415.20 A116 116 0 0 0 520.85 415.20 Z" fill="#9EA3A9"></path><text font-size="17" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#marc0" startOffset="50%" text-anchor="middle">DIREÇÃO</textPath></text><path d="M741.39 364.26 A196 196 0 0 1 741.39 635.74 L684.80 579.15 A116 116 0 0 0 684.80 420.85 Z" fill="#5D6670"></path><text font-size="17" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#marc1" startOffset="50%" text-anchor="middle">MERCADO</textPath></text><path d="M735.74 641.39 A196 196 0 0 1 464.26 641.39 L520.85 584.80 A116 116 0 0 0 679.15 584.80 Z" fill="#9EA3A9"></path><text font-size="17" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#marc2" startOffset="50%" text-anchor="middle">OPERAÇÃO</textPath></text><path d="M458.61 635.74 A196 196 0 0 1 458.61 364.26 L515.20 420.85 A116 116 0 0 0 515.20 579.15 Z" fill="#5D6670"></path><text font-size="17" font-weight="700" letter-spacing="3" fill="#FFFFFF"><textPath href="#marc3" startOffset="50%" text-anchor="middle">SUSTENTAÇÃO</textPath></text><circle cx="600" cy="500" r="104" fill="#F26A3D"></circle><text x="600" y="497" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF">OBJETIVO</text><rect x="508" y="514" width="184" height="30" rx="5" fill="none" stroke="#FFFFFF" stroke-width="1.8"></rect><text x="600" y="534" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#FFFFFF">DADOS · PRIORIDADES</text></svg></div>
+<div style="margin-top:28px"><div style="display:inline-block;background:#9EA3A9;color:#FFFFFF;border-radius:4px;padding:6px 12px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Direção</div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/estrategia.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Estratégia Corporativa</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Objetivo dos acionistas e prioridades do negócio.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/capital.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Capital e Acionistas</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Geração de valor, caixa e preparação para novas etapas.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/governanca.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Governança e Riscos</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Decisões, controles, riscos e uso responsável de dados e IA.</div></div></div></div><div style="margin-top:28px"><div style="display:inline-block;background:#5D6670;color:#FFFFFF;border-radius:4px;padding:6px 12px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Mercado</div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/marketing.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Marketing</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Conquista de clientes e retorno do investimento.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/vendas.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Vendas</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Receita, conversão e canais.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/clientes.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Clientes</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Satisfação, retenção e recorrência.</div></div></div></div><div style="margin-top:28px"><div style="display:inline-block;background:#9EA3A9;color:#FFFFFF;border-radius:4px;padding:6px 12px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Operação</div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/produto.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Produto</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Portfólio, preço e rentabilidade.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/operacoes.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Operações</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Capacidade, produtividade e qualidade.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/suprimentos.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Suprimentos e Cadeia</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Insumos, fornecedores e logística.</div></div></div></div><div style="margin-top:28px"><div style="display:inline-block;background:#5D6670;color:#FFFFFF;border-radius:4px;padding:6px 12px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Sustentação</div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/pessoas.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Pessoas</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Estrutura, equipe e remuneração.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/financas.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Finanças</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Resultado, caixa, orçamento e projeções.</div></div></div><div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #E3E7EB"><div style="flex:none;width:52px;height:52px;position:relative"><img src="icons/tecnologia.png" alt="" style="position:absolute;left:-6.1px;top:-6.1px;width:66.6px;height:66.6px;display:block"></div><div><div style="font-size:16px;font-weight:700;color:#1B324A;line-height:1.3">Tecnologia, Dados e IA</div><div style="font-size:14px;line-height:1.45;color:#5D6670;margin-top:2px">Sistemas, dados, automação e governança da IA.</div></div></div></div>
 </section>
 
-<!-- ============================ PRODUTO ============================ -->
-<section id="produto" class="dark">
-  <div class="wrap">
-    <div class="eyebrow">Core Strategy 360</div>
-    <h2>Uma jornada em três horizontes. Um único objetivo: o seu.</h2>
-    <p class="lead">O Diagnóstico 360 é a porta de entrada de qualquer relação com a Core. A partir dele, cada ano tem um objetivo econômico próprio e um critério de passagem para o seguinte — renovado sobre o resultado do ano anterior, nunca fechado em bloco no primeiro dia.</p>
-
-    <div class="journey" style="margin-top:44px">
-      <div class="prod entry">
-        <span class="tag">Ponto de entrada</span>
-        <h3>Diagnóstico 360</h3>
-        <div class="dur">120 dias · primeira leitura em 60</div>
-        <p>Onde o resultado vaza e quais três alavancas movem primeiro. Dez áreas lidas em profundidade, com um selo de evidência em cada número.</p>
-        <ul>
-          <li>Entrevistas com decisor e gestores; leitura dos dados, mesmo em planilhas</li>
-          <li>Qualidade dos dados: o que sustenta e o que distorce cada número</li>
-          <li>Orçamento do ano seguinte em três cenários e metas por unidade</li>
-          <li>Até três prioridades, que viram KPI do contrato</li>
-        </ul>
-      </div>
-      <div class="prod">
-        <span class="tag">Ano 1</span>
-        <h3>Organizar</h3>
-        <div class="dur">Controle por unidade e caminho do resultado</div>
-        <p>A casa arrumada para crescer sem quebrar — em paralelo ao resultado, não antes dele.</p>
-        <ul>
-          <li>Fechamento por competência no sistema em D+10</li>
-          <li>Custo real por produto ou serviço e margem por unidade</li>
-          <li>Sete frentes com dono, entregável mensal e um número cada</li>
-          <li>Scorecard, reunião mensal com o acionista e board pack trimestral</li>
-          <li>Planejamento do ano 2 pronto em 12 meses</li>
-        </ul>
-      </div>
-      <div class="prod">
-        <span class="tag">Ano 2</span>
-        <h3>Acelerar</h3>
-        <div class="dur">Encher a capacidade que já existe</div>
-        <p>Quanto cabe nesta estrutura antes de investir em nova. O ganho vem de ocupação, canais e mix — não de contratar.</p>
-        <ul>
-          <li>Canais B2B e corporativos em escala</li>
-          <li>Preço por praça e mix de maior margem</li>
-          <li>Utilização da estrutura crítica acima de 60%</li>
-          <li>Todas as unidades com resultado positivo ou decisão tomada</li>
-          <li>Fee de meta sobre o ganho mensurável de EBITDA</li>
-        </ul>
-      </div>
-      <div class="prod">
-        <span class="tag">Ano 3</span>
-        <h3>Expandir</h3>
-        <div class="dur">Crescer para fora com caixa próprio ou capital</div>
-        <p>Novas praças, aquisições seletivas, novos serviços — ou a tese de capital pronta para captar ou vender.</p>
-        <ul>
-          <li>Critério de maturidade: unidades acima do breakeven e caixa para 12 meses</li>
-          <li>Modelo de unidade-padrão replicável</li>
-          <li>Gestores com P&amp;L próprio</li>
-          <li>Transação conduzida com boutiques de M&amp;A e fundos parceiros</li>
-          <li>Fee de meta por marco: unidade aberta, captação ou venda fechada</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 style="margin-top:56px">Critério de passagem entre horizontes</h3>
-    <div class="grid g3">
-      <div class="card"><h3>Entra no Acelerar quem</h3><p class="muted">Fecha por competência em D+10 há pelo menos seis meses, tem custo por produto validado, scorecard em cadência e as decisões de estrutura do ano 1 tomadas.</p></div>
-      <div class="card"><h3>Entra no Expandir quem</h3><p class="muted">Tem unidades acima do breakeven de contribuição, caixa para 12 meses, 24 meses de histórico fechado e o modelo de unidade-padrão documentado.</p></div>
-      <div class="card"><h3>O que não prometemos</h3><p class="muted">Resultado financeiro. O contrato garante método, entregáveis e cadência; o fee de meta é como alinhamos o nosso ganho ao seu.</p></div>
-    </div>
-    <p class="small muted" style="margin-top:22px">Remuneração por horas de trabalho autorizadas, com relatório semanal e aprovação prévia de qualquer excedente. Revisão de escopo no quinto mês, junto com a revisão do orçamento. Valores e escopo detalhados em proposta.</p>
-  </div>
+<div style="position:relative;overflow:hidden;background:#1B324A;color:#FFFFFF;padding:48px 24px">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:-60px;top:-190px;width:760px;height:380px;opacity:.25;pointer-events:none"></div>
+<div style="position:relative;font-size:24px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;line-height:1.2">Soluções</div>
+<div style="position:relative;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:#C3CAD2;margin-top:8px">Quatro soluções a partir do diagnóstico integrado; cada uma incorpora a anterior</div>
+</div>
+<section id="solucoes" style="background:#FFFFFF;padding:56px 24px 64px">
+<h2 style="margin:0;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#1B324A">Soluções para cada necessidade, a partir de um diagnóstico integrado</h2>
+<p style="margin:16px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:#5D6670">Oferecemos quatro soluções, e a empresa contrata aquela que melhor corresponde ao seu desafio e ao seu objetivo. Todas partem do diagnóstico integrado, e cada solução incorpora a anterior. O escopo do trabalho e o nível de acompanhamento são dimensionados conforme a natureza e o porte do desafio de cada empresa.</p>
+<div style="margin-top:32px;display:flex;flex-direction:column;gap:16px"><div style="border:1px solid #C3CAD2;border-radius:10px;overflow:hidden;background:#FFFFFF"><div style="background:#F26A3D;color:#FFFFFF;padding:12px 22px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 1</div><div style="padding:20px 22px 22px"><h3 style="margin:0 0 10px;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Diagnóstico Integrado 360</h3><p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#5D6670">Compreendemos o negócio, reunimos e conciliamos os dados, entrevistamos os gestores e analisamos as áreas-chave de forma integrada. O resultado é uma visão completa da empresa, com indicadores de partida, causas dos desafios e prioridades fundamentadas.</p><ul style="margin:0;padding:14px 0 0;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Leitura integrada das doze áreas-chave</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Qualidade e confiabilidade de cada bloco de dados</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Prioridades fundamentadas e indicadores de partida</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Orçamento do ano seguinte em cenários</span></li></ul></div></div><div style="border:1px solid #C3CAD2;border-radius:10px;overflow:hidden;background:#FFFFFF"><div style="background:#F26A3D;color:#FFFFFF;padding:12px 22px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 2</div><div style="padding:20px 22px 22px"><h3 style="margin:0 0 10px;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Plano Estratégico</h3><p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#5D6670">A partir do diagnóstico integrado, construímos o plano de trabalho em conjunto com a liderança da empresa. Definimos as principais iniciativas, os objetivos e os prazos, com responsáveis e critérios claros.</p><ul style="margin:0;padding:14px 0 0;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Iniciativas organizadas por frente, com um responsável e um indicador cada</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Metas definidas em faixas e refinadas com os primeiros resultados</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Plano apresentado e validado com a liderança</span></li></ul></div></div><div style="border:2px solid #F26A3D;border-radius:10px;overflow:hidden;background:#FFFFFF"><div style="background:#F26A3D;color:#FFFFFF;padding:12px 22px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 3</div><div style="padding:20px 22px 22px"><h3 style="margin:0 0 10px;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Acompanhamento da Rota</h3><p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1B324A">Além do plano, acompanhamos a evolução por meio de uma rotina semanal e mensal, relatórios periódicos e correção de rota sempre que necessário, mantendo as iniciativas alinhadas aos objetivos.</p><ul style="margin:0;padding:14px 0 0;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Reuniões semanais e mensais com a liderança</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Painel integrado atualizado todo mês</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Relatório trimestral para o conselho</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#1B324A"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Revisão de escopo a cada etapa</span></li></ul></div></div><div style="border:1px solid #C3CAD2;border-radius:10px;overflow:hidden;background:#FFFFFF"><div style="background:#F26A3D;color:#FFFFFF;padding:12px 22px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Core 4</div><div style="padding:20px 22px 22px"><h3 style="margin:0 0 10px;font-size:19px;font-weight:600;line-height:1.3;color:#1B324A">Metas e Resultados</h3><p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#5D6670">É o nosso nível mais próximo de envolvimento. Definimos as metas em conjunto e vinculamos parte da nossa remuneração aos resultados alcançados, segundo critérios de medição combinados previamente.</p><ul style="margin:0;padding:14px 0 0;list-style:none;border-top:1px solid #C3CAD2"><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Metas e critérios de medição acordados por escrito</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Apuração periódica com base nos dados conciliados</span></li><li style="display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px;line-height:1.45;color:#5D6670"><span aria-hidden="true" style="flex:none;width:8px;height:8px;border-radius:50%;background:#F26A3D;margin-top:6px"></span><span>Interesses alinhados ao objetivo da empresa</span></li></ul></div></div></div>
+<div style="margin-top:40px;display:flex;flex-direction:column;gap:24px"><div style="border-top:3px solid #F26A3D;padding-top:12px"><div style="font-size:19px;font-weight:600;color:#1B324A;margin-bottom:4px">Organizar</div><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Controle, fechamento confiável e as primeiras alavancas em movimento.</p></div><div style="border-top:3px solid #F26A3D;padding-top:12px"><div style="font-size:19px;font-weight:600;color:#1B324A;margin-bottom:4px">Acelerar</div><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Ocupar a capacidade existente com margem, antes de investir em nova estrutura.</p></div><div style="border-top:3px solid #F26A3D;padding-top:12px"><div style="font-size:19px;font-weight:600;color:#1B324A;margin-bottom:4px">Expandir</div><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Novas praças, novos serviços ou uma nova etapa societária, preparada com antecedência.</p></div></div>
 </section>
-
-<!-- ============================ ANO 1 · SETE FRENTES ============================ -->
-<section id="frentes">
-  <div class="wrap">
-    <div class="eyebrow">Ano 1 · Organizar</div>
-    <h2>Sete frentes, um dono por frente, um número que a mede.</h2>
-    <p class="lead">O diagnóstico percorre as dez áreas; a execução do ano 1 se organiza em sete frentes, porque é assim que a sua empresa divide o trabalho. Cada mês tem entregável, dono e número.</p>
-    <div style="overflow-x:auto;margin-top:36px">
-      <table class="frentes">
-        <tr><th>Frente</th><th>O que entregamos</th><th>Como se mede</th></tr>
-        <tr><td><b>A</b> · Financeiro e governança de dados</td><td>DRE por competência no sistema · custos e repasses documentados · folha realizada × orçada · orçamento do ano seguinte</td><td>Fechamento em D+10; custo por produto validado</td></tr>
-        <tr><td><b>B</b> · Preço, mix e custo por produto</td><td>Reajuste com monitor de elasticidade · custo real por produto ou serviço · margem por serviço e unidade · política de compras</td><td>Receita por unidade vendida; margem por serviço</td></tr>
-        <tr><td><b>C</b> · Marketing e vendas</td><td>Auditoria de mídia e CAC por canal · funil por unidade · playbook do atendimento · canal B2B e recorrência</td><td>CAC por canal; conversão por etapa; volume</td></tr>
-        <tr><td><b>D</b> · Operação e capacidade</td><td>Revisão de unidade mensal · mapa de capacidade próprio × terceiro · decisões de estrutura · critério de expansão por maturidade</td><td>Utilização de capacidade; produção por unidade</td></tr>
-        <tr><td><b>E</b> · Pessoas e estrutura</td><td>Revisão de sede e PJ · dimensionamento por volume · retenção da linha de frente</td><td>Folha ÷ receita; rotatividade</td></tr>
-        <tr><td><b>F</b> · Tecnologia e dados</td><td>Exports e dashboards automáticos · automação do atendimento · base legal LGPD</td><td>Horas automatizadas; dashboard no ar</td></tr>
-        <tr><td><b>G</b> · Gestão e cadência</td><td>Scorecard mensal de 5 KPIs e weekly · board pack trimestral · planejamento do ano 2</td><td>Scorecard entregue; decisões registradas</td></tr>
-      </table>
-    </div>
-    <p class="small muted" style="margin-top:18px">As frentes são o padrão para empresas de serviços com rede de unidades; em indústria ou software mudam de nome e de peso. O que se mantém é a cobertura das dez áreas.</p>
-  </div>
+<section id="como" style="background:#1B324A;color:#FFFFFF;padding:64px 24px">
+<div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;margin-bottom:12px">Como trabalhamos</div><h2 style="margin:0;font-family:'Libre Franklin',Arial,sans-serif;font-size:25px;font-weight:300;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:#FFFFFF">Um ciclo mensal de decisão</h2>
+<div aria-hidden="true" style="width:64px;height:2px;background:#F26A3D;margin:18px 0"></div>
+<p style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.35;color:#C3CAD2">A inteligência artificial reúne, concilia e analisa os dados. As decisões continuam com a liderança da empresa, com o nosso apoio, em reuniões com ritmo definido.</p>
+<div style="margin-top:32px;border-bottom:1px solid rgba(255,255,255,.18)"><div style="display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)"><div style="flex:none;width:32px;font-size:28px;font-weight:700;line-height:1;color:#F26A3D">1</div><div><div style="font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:4px">Dados da empresa</div><p style="margin:0;font-size:14.5px;line-height:1.55;color:#C3CAD2">Resultado, vendas, custos, capacidade, pessoas e caixa, reunidos num só lugar.</p></div></div><div style="display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)"><div style="flex:none;width:32px;font-size:28px;font-weight:700;line-height:1;color:#F26A3D">2</div><div><div style="font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:4px">Qualidade dos dados</div><p style="margin:0;font-size:14.5px;line-height:1.55;color:#C3CAD2">Cada bloco é conciliado e classificado quanto à sua confiabilidade antes de sustentar uma conclusão.</p></div></div><div style="display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)"><div style="flex:none;width:32px;font-size:28px;font-weight:700;line-height:1;color:#F26A3D">3</div><div><div style="font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:4px">Um indicador por área</div><p style="margin:0;font-size:14.5px;line-height:1.55;color:#C3CAD2">Cada área-chave entra no painel com um número definido, com fonte e periodicidade.</p></div></div><div style="display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)"><div style="flex:none;width:32px;font-size:28px;font-weight:700;line-height:1;color:#F26A3D">4</div><div><div style="font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:4px">Painel integrado</div><p style="margin:0;font-size:14.5px;line-height:1.55;color:#C3CAD2">As prioridades e os indicadores de controle, visíveis à liderança entre as reuniões.</p></div></div><div style="display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)"><div style="flex:none;width:32px;font-size:28px;font-weight:700;line-height:1;color:#F26A3D">5</div><div><div style="font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:4px">Reunião de decisão</div><p style="margin:0;font-size:14.5px;line-height:1.55;color:#C3CAD2">Todo mês, com a liderança e os acionistas: o que os dados indicam e o que decidir.</p></div></div><div style="display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)"><div style="flex:none;width:32px;font-size:28px;font-weight:700;line-height:1;color:#F26A3D">6</div><div><div style="font-size:16px;font-weight:600;color:#FFFFFF;margin-bottom:4px">Decisão registrada</div><p style="margin:0;font-size:14.5px;line-height:1.55;color:#C3CAD2">Responsável, prazo e indicador. O histórico de decisões fica com a empresa.</p></div></div></div>
+<div style="margin-top:40px;display:flex;flex-direction:column;gap:28px"><div><div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;font-weight:500;margin-bottom:8px">Dados em ambiente próprio</div><p style="margin:0;font-size:15px;line-height:1.6;color:#C3CAD2">As informações de cada empresa ficam isoladas, com acesso por função e regras de retenção definidas em contrato.</p></div><div><div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;font-weight:500;margin-bottom:8px">IA com decisão humana</div><p style="margin:0;font-size:15px;line-height:1.6;color:#C3CAD2">A inteligência artificial analisa, organiza e sinaliza. Toda recomendação passa por quem conhece o negócio antes de chegar à liderança.</p></div><div><div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;font-weight:500;margin-bottom:8px">Sem promessa de resultado financeiro</div><p style="margin:0;font-size:15px;line-height:1.6;color:#C3CAD2">Nosso compromisso é com o método, o ritmo e a qualidade da decisão. As metas são definidas em conjunto e medidas por critérios combinados.</p></div></div>
 </section>
-
-<!-- ============================ DEZ ÁREAS ============================ -->
-<section id="areas">
-  <div class="wrap">
-    <div class="eyebrow">Diagnóstico 360</div>
-    <h2>Dez áreas, um diagnóstico só.</h2>
-    <p class="lead">Cada área tem um sócio responsável e um método próprio de leitura — perguntas, dados, indicadores. A revisão final é integrada: o que uma área mostra, as outras confirmam.</p>
-    <div class="grid g5" style="margin-top:40px">
-      <div class="area"><h3>Corporate Strategy</h3><p>Objetivos do acionista e alocação de capital</p></div>
-      <div class="area"><h3>Finance Strategy</h3><p>Resultado, caixa, orçamento e projeções</p></div>
-      <div class="area"><h3>Sales Strategy</h3><p>Receita, preços, conversão e canais</p></div>
-      <div class="area"><h3>Operations Strategy</h3><p>Capacidade, produtividade e custos</p></div>
-      <div class="area"><h3>People Strategy</h3><p>Estrutura, equipe e remuneração</p></div>
-      <div class="area"><h3>Marketing Strategy</h3><p>Aquisição de clientes e retorno</p></div>
-      <div class="area"><h3>Tech &amp; Data Strategy</h3><p>Sistemas, dados e automação</p></div>
-      <div class="area"><h3>Customer Strategy</h3><p>Satisfação, retenção e recorrência</p></div>
-      <div class="area"><h3>Product Strategy</h3><p>Portfólio e rentabilidade</p></div>
-      <div class="area"><h3>Governance &amp; Risk</h3><p>Governança, controles e riscos</p></div>
-    </div>
-  </div>
+<section id="paraquem" style="background:#FFFFFF;padding:64px 24px 48px">
+<div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;margin-bottom:12px">Para quem</div><h2 style="margin:0;font-family:'Libre Franklin',Arial,sans-serif;font-size:25px;font-weight:300;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:#1B324A">Empresas <br class="br-m">de fundadores <br class="br-m">e investidas</h2>
+<div aria-hidden="true" style="width:64px;height:2px;background:#F26A3D;margin:18px 0"></div>
+<p style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.35;color:#5D6670">Trabalhamos com empresas em que a decisão está ao alcance de quem nos recebe, e que estão dispostas a compartilhar seus dados para enxergar o negócio por inteiro.</p>
+<div style="margin-top:28px"><div style="border-top:1px solid #C3CAD2;padding:20px 0 22px"><h3 style="margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Empresas de fundadores</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Negócios em crescimento, com decisões concentradas na liderança, que buscam organizar a casa, ganhar margem, distribuir resultado ou preparar a sucessão.</p></div><div style="border-top:1px solid #C3CAD2;padding:20px 0 22px"><h3 style="margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Empresas investidas</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Companhias com participação de fundos ou investidores, que precisam de um plano com indicadores claros, acompanhamento mensal e um histórico de decisões preparado para a próxima etapa.</p></div><div style="border-top:1px solid #C3CAD2;padding:20px 0 22px"><h3 style="margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Setores</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">O método é o mesmo para qualquer setor; o que muda é o peso de cada área-chave. Nosso histórico está principalmente em saúde, varejo e tecnologia, com experiência também em software, distribuição e mercado de capitais.</p></div><div style="border-top:1px solid #C3CAD2;padding:20px 0 22px"><h3 style="margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.3;color:#1B324A">Objetivo</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5D6670">Crescer, ganhar margem, distribuir resultado, preparar a sucessão, captar ou vender. Cada empresa tem um objetivo, e partimos dele.</p></div></div>
 </section>
-
-<!-- ============================ COMO TRABALHAMOS ============================ -->
-<section id="como" style="background:var(--paper-2)">
-  <div class="wrap">
-    <div class="eyebrow">Como trabalhamos</div>
-    <h2>Diagnóstico, prioridades, rotina — e meta.</h2>
-    <div class="grid g4" style="margin-top:40px">
-      <div class="card"><div class="num">1</div><h3>Diagnóstico 360</h3><p>Dez áreas em 120 dias. Primeiro assessment em 60. Profundidade ajustada à realidade da empresa, com acesso garantido às áreas-chave.</p></div>
-      <div class="card"><div class="num">2</div><h3>Plano de ação</h3><p>Até três prioridades por ciclo, com responsável, prazo e indicador. As prioridades viram KPI do contrato.</p></div>
-      <div class="card"><div class="num">3</div><h3>Acompanhamento</h3><p>Weekly de 45 minutos com a diretoria, fechamento e scorecard mensal por unidade, reunião estratégica mensal com o acionista, board pack trimestral. Divergências ficam documentadas.</p></div>
-      <div class="card"><div class="num">4</div><h3>Meta e resultado</h3><p>Fee de meta apresentado desde a proposta e parametrizado ao fim do diagnóstico: métrica, prazo e teto acordados entre você e a Core.</p></div>
-    </div>
-
-    <div class="grid g2" style="margin-top:40px">
-      <div class="card"><h3>Todo número leva um selo de evidência</h3><p class="muted">Fato (documento ou fonte oficial) · Informado (dito pela gestão) · Inferência (cálculo sobre fatos) · Estimativa (premissa nossa, editável) · Pendente (dado que ainda não existe). Você sabe o que sustenta cada recomendação.</p></div>
-      <div class="card"><h3>Metas em faixa, com data para virar compromisso</h3><p class="muted">Até o primeiro trimestre fechado no sistema, as metas financeiras são faixas e as operacionais é que valem. No quinto mês, com o orçamento recalculado, elas passam de direção a compromisso.</p></div>
-    </div>
-
-    <h3 style="margin-top:56px">Quem você encontra em cada projeto</h3>
-    <div class="grid g3">
-      <div class="card"><h3>Sócio responsável</h3><p class="muted">Responde pelas recomendações e conduz a reunião estratégica mensal com o acionista.</p></div>
-      <div class="card"><h3>Líder de projeto</h3><p class="muted">Lidera o dia a dia com os seus gestores, com apoio analítico e de dados.</p></div>
-      <div class="card"><h3>Sócios especialistas</h3><p class="muted">Conduzem o diagnóstico e as recomendações da sua área. Conselho consultivo de dois ou três sócios, na frequência que o cliente precisa.</p></div>
-    </div>
-  </div>
+<section id="contato" style="position:relative;overflow:hidden;background:#1B324A;color:#FFFFFF;padding:72px 24px 64px;text-align:center">
+<div class="pattern" aria-hidden="true" style="position:absolute;left:-250px;top:-80px;width:900px;height:450px;opacity:.2;pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center">
+<div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#F26A3D;font-weight:500">Contato</div>
+<h2 style="margin:16px 0 0;font-size:26px;font-weight:600;line-height:1.25;color:#FFFFFF">Converse com a Core Strategy 360 e entenda como um diagnóstico integrado pode apoiar as decisões da sua empresa</h2>
+<p style="margin:18px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:#C3CAD2">Conheça o potencial do nosso trabalho em uma conversa inicial sobre o objetivo da sua empresa e o que os dados já indicam.</p>
+<a href="mailto:contato@corestrategy360.com.br" style="display:block;text-align:center;padding:15px 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;align-self:stretch;margin-top:32px;background:#F26A3D;color:#FFFFFF">Agendar uma conversa</a>
+<p style="margin:16px 0 0;font-size:15px;color:#C3CAD2">contato@corestrategy360.com.br</p>
+<img src="logo.png" alt="Core Strategy 360" style="height:28px;display:block;margin-top:48px">
+</div>
 </section>
+<footer style="padding:20px 24px;border-top:1px solid #C3CAD2;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5D6670;text-align:center"><span>© 2026 Core Strategy 360</span><span>contato@corestrategy360.com.br</span></footer>
 
-<!-- ============================ FEE DE META ============================ -->
-<section id="meta" class="dark">
-  <div class="wrap fee">
-    <div>
-      <div class="eyebrow">Alinhamento de interesses</div>
-      <h2>Ganhamos mais quando <em>você</em> atinge a meta.</h2>
-      <p class="lead">Consultoria tradicional cobra pelo diagnóstico e vai embora. A Core fica, acompanha a execução e liga parte da própria remuneração ao objetivo do acionista.</p>
-      <p>Se a meta é um marco verificável — abrir uma unidade, concluir a sucessão, fechar uma captação —, o fee é um bônus fixo. Se é um ganho financeiro mensurável — EBITDA, margem, caixa —, é um percentual sobre o ganho, com base confiável e teto por contrato.</p>
-      <p>Quando o objetivo é captar ou vender, preparamos a empresa e conduzimos a transação <em>com</em> boutiques de M&amp;A e fundos parceiros. Não fazemos M&amp;A internamente: fazemos a empresa chegar pronta.</p>
-    </div>
-    <ul class="timeline">
-      <li><b>Na proposta</b>Objetivo, modalidade e faixa do fee de meta. Sem surpresa depois.</li>
-      <li><b>Ao fim do diagnóstico</b>Métrica, prazo, atribuição e teto acordados em aditivo.</li>
-      <li><b>Durante o contrato</b>Marcos intermediários com parcelas definitivas.</li>
-      <li><b>No resultado</b>Você atinge a meta; a Core recebe o fee. Simples assim.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============================ DIFERENCIAIS ============================ -->
-<section id="diferenciais">
-  <div class="wrap">
-    <div class="eyebrow">O que nos diferencia</div>
-    <h2>Visão integrada, dados com validação humana, execução pelos seus gestores.</h2>
-    <div class="grid g4" style="margin-top:40px">
-      <div class="card"><h3>Todas as áreas-chave</h3><p class="muted">Quase nenhuma consultoria cobre as dez áreas. Nós cobrimos — porque o problema está na integração entre elas.</p></div>
-      <div class="card"><h3>Dados e IA, validados por sócios</h3><p class="muted">Tratamos os seus dados, mesmo em planilhas, com inteligência artificial. Cada recomendação passa por um sócio com experiência executiva.</p></div>
-      <div class="card"><h3>Mostramos o como</h3><p class="muted">Orientamos os seus gestores a executar. A capacidade fica na sua empresa, não na consultoria.</p></div>
-      <div class="card"><h3>Conselho de sócios experientes</h3><p class="muted">Dois ou três sócios à mesa, em reuniões periódicas, na frequência que o seu momento pede.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ PARA QUEM ============================ -->
-<section id="para-quem" style="background:var(--paper-2)">
-  <div class="wrap">
-    <div class="eyebrow">Para quem</div>
-    <h2>Empresas de dono e investidas, com decisor acessível.</h2>
-    <div class="grid g2" style="margin-top:36px;align-items:start">
-      <div>
-        <p class="lead">Trabalhamos com empresas em crescimento, de capital fechado ou investidas por fundos, com receita estabelecida e decisões concentradas em quem tem autoridade para decidir.</p>
-        <p class="muted">Foco em saúde e nos setores em que os sócios têm experiência executiva. Outros setores entram com uma análise inicial — e com liberdade de dizer não quando não somos a melhor opção.</p>
-        <div class="chips" style="margin-top:18px">
-          <span class="chip">Crescimento</span><span class="chip">Margem</span><span class="chip">Caixa</span><span class="chip">Distribuição de resultado</span><span class="chip">Sucessão</span><span class="chip">Captação ou venda</span><span class="chip">Expansão</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Faz sentido conversar se</h3>
-        <ul class="criteria">
-          <li>Há um decisor com autoridade para decidir — dono, sócio-controlador ou investidor.</li>
-          <li>A empresa tem gestores capazes de executar com orientação.</li>
-          <li>Existem dados financeiros e operacionais, mesmo em planilhas.</li>
-          <li>O acionista quer gerir por indicadores e está disposto a abrir os dados.</li>
-          <li>Faixa de referência: receita anual entre R$ 20 e R$ 200 milhões. Não é critério eliminatório.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ SÓCIOS ============================ -->
-<!--
-  Fotos: salvar em assets/socios/<slug>.jpg (quadrada, ≥ 600×600 px).
-  Trocar o <div class="photo"> placeholder por <img src="assets/socios/<slug>.jpg" alt="Nome">.
-  Bios: 2 a 3 linhas — cargo máximo exercido, setor, o que traz para a Core. Sem texto genérico.
--->
-<section id="socios">
-  <div class="wrap">
-    <div class="eyebrow">Sócios</div>
-    <h2>Quem conduz: seis sócios-fundadores com experiência executiva.</h2>
-    <p class="lead">Cada sócio responde por uma área-chave do diagnóstico e senta à mesa com o acionista. Não terceirizamos a recomendação.</p>
-
-    <div class="tabs" role="tablist" aria-label="Filtrar sócios">
-      <button class="on" data-filter="all">Todos</button>
-      <button data-filter="estrategia">Estratégia e finanças</button>
-      <button data-filter="mercado">Vendas e marketing</button>
-      <button data-filter="tech">Tecnologia e dados</button>
-    </div>
-
-    <div class="team">
-      <article class="partner" data-area="estrategia">
-        <div class="photo"><img src="assets/socios/henrique-mendes-pereira.jpg" alt="Henrique Mendes Pereira"></div>
-        <div class="body">
-          <span class="role">Corporate Strategy · sócio-fundador</span>
-          <h3>Henrique Mendes Pereira</h3>
-          <p class="bio">Mais de 15 anos no ecossistema de tecnologia para saúde. Nove anos no grupo Henry Schein no Brasil, como diretor da unidade de laboratório e digital e depois VP de Tecnologia Odontológica e Projetos Especiais, liderando e-commerce, CRM, dados e IA, tecnologia corporativa e novos negócios. Antes, head da unidade digital da Neodent (Straumann Group), head de vendas Brasil da Amann Girrbach e oito anos de consultoria em reestruturação, captação e M&amp;A. Administrador pela FAE, MBA em Gestão Estratégica pela FGV. Criador do método Core Strategy 360.</p>
-          <div class="links"><a href="https://www.linkedin.com/in/henriquemendespereira" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.8V8z"/></svg>LinkedIn</a></div>
-        </div>
-      </article>
-      <article class="partner" data-area="estrategia">
-        <div class="photo"><img src="assets/socios/renato-velloso-dias-cardoso.jpg" alt="Renato Velloso Dias Cardoso"></div>
-        <div class="body">
-          <span class="role">Governance &amp; Risk · sócio-fundador</span>
-          <h3>Renato Velloso Dias Cardoso</h3>
-          <p class="bio">Cofundador e diretor executivo da OdontoPrev por 27 anos, onde construiu mercado, produto e novos negócios. Depois, diretor executivo na Qualicorp e CEO e conselheiro do dr.consulta, onde cofundou o cartão de saúde. Hoje é CEO e sócio de uma empresa de saúde, investidor-anjo e conselheiro em mais de dez healthtechs. Cirurgião-dentista pela Unicid. Na Core, traz a visão de dono, conselho e governança.</p>
-          <div class="links"><a href="https://www.linkedin.com/in/renato-velloso-dias-cardoso-a8639135" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.8V8z"/></svg>LinkedIn</a></div>
-        </div>
-      </article>
-      <article class="partner" data-area="estrategia">
-        <div class="photo"><img src="assets/socios/maria-eugenia-cardoso.jpg" alt="Maria Eugenia Cardoso"></div>
-        <div class="body">
-          <span class="role">Finance Strategy · sócia-fundadora</span>
-          <h3>Maria Eugenia Cardoso</h3>
-          <p class="bio">Formada em Economia e Administração pelo Insper, com passagem pela Columbia University, construiu a carreira em private equity e M&amp;A: mais de quatro anos na Patria Investimentos e dois anos em fusões e aquisições na igc partners. Hoje lidera finanças e analytics em empresas de saúde. Na Core, responde por resultado, caixa, orçamento e projeções — e pelo modelo de operação da própria Core.</p>
-          <div class="links"><a href="https://www.linkedin.com/in/maria-eugenia-cardoso-b38285147" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.8V8z"/></svg>LinkedIn</a></div>
-        </div>
-      </article>
-      <article class="partner" data-area="mercado">
-        <div class="photo"><img src="assets/socios/luceli-miola.jpg" alt="Luceli Miola"></div>
-        <div class="body">
-          <span class="role">Comunicação e Marketing · sócia-fundadora</span>
-          <h3>Luceli Miola</h3>
-          <p class="bio">Mais de 20 anos construindo e gerindo marcas. No Grupo Boticário por 13 anos, liderou a comunicação de marca de uma perfumaria de luxo, a produção criativa do grupo e o desenvolvimento do brandbook da marca principal. Antes, direção de arte em agências globais. Publicitária pela UFPR, MBA em Estratégia de Mercado pela FGV. Na Core, responde por marca, comunicação e aquisição de clientes.</p>
-          <div class="links"><a href="https://www.linkedin.com/in/lumiola" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.8V8z"/></svg>LinkedIn</a></div>
-        </div>
-      </article>
-      <article class="partner" data-area="tech">
-        <div class="photo"><img src="assets/socios/carlos-rodarte.jpg" alt="Carlos Rodarte"></div>
-        <div class="body">
-          <span class="role">Tech &amp; Data Strategy · sócio-fundador · CTO</span>
-          <h3>Carlos Rodarte</h3>
-          <p class="bio">Profissional de tecnologia com mais de 30 anos de trajetória em varejo, indústria e serviços, da arquitetura de software à liderança estratégica. No Grupo Boticário, ao longo de mais de 13 anos, liderou a implantação SAP Retail, e-com, omnichannel e automação RPA, além de ter respondido pela tecnologia de PDV das lojas físicas. Cursou pós-graduação em Gestão de TI pela USP, é MBA em Marketing pela FAE e cursa MBA em Mercado de Capitais pelo Ibmec. Na Core Strategy, lidera as frentes de sistemas, dados e IA.</p>
-          <div class="links"><a href="https://www.linkedin.com/in/rodarte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.8V8z"/></svg>LinkedIn</a></div>
-        </div>
-      </article>
-      <article class="partner" data-area="mercado">
-        <div class="photo"><img src="assets/socios/enzo-calgaro.jpg" alt="Enzo Calgaro"></div>
-        <div class="body">
-          <span class="role">Sales Strategy · sócio-fundador</span>
-          <h3>Enzo Calgaro</h3>
-          <p class="bio">Executivo comercial com atuação global em tecnologia para saúde: gerente-geral de uma distribuidora de software CAM presente em mais de 50 países, gestor regional interino para a América Latina em um grupo europeu de equipamentos odontológicos (16 países) e vendas de alto valor nos Estados Unidos. Foi dono e diretor de um laboratório, onde reestruturou finanças e operação. Engenheiro pela UFPR.</p>
-          <div class="links"><a href="https://www.linkedin.com/in/enzo-calgaro-9a1b6b56" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.8V8z"/></svg>LinkedIn</a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ PARCEIROS ============================ -->
-<section id="parceiros" class="partners-ext" style="background:var(--paper-2)">
-  <div class="wrap">
-    <div class="eyebrow">Ecossistema</div>
-    <h2>Para fundos, boutiques de M&amp;A e especialistas.</h2>
-    <p class="lead">A Core prepara a empresa; a transação é conduzida com parceiros. Se você investe, assessora ou atende empresas de dono, podemos trabalhar juntos.</p>
-    <div class="grid g3" style="margin-top:36px">
-      <div class="card"><h3>Fundos de VC e PE</h3><p class="muted">Aceleração das investidas com leitura 360 e rotina mensal de decisão, alinhada ao plano do fundo.</p></div>
-      <div class="card"><h3>Boutiques de M&amp;A</h3><p class="muted">Empresas chegam à transação organizadas, com indicadores confiáveis e prioridades executadas.</p></div>
-      <div class="card"><h3>Especialistas setoriais</h3><p class="muted">Parcerias por projeto para setores e temas específicos, sem estrutura fixa.</p></div>
-    </div>
-    <p style="margin-top:22px"><a class="btn ghost" href="mailto:contato@corestrategy360.com.br?subject=Parceria%20Core%20Strategy">Falar sobre parceria</a></p>
-  </div>
-</section>
-
-<!-- ============================ CONTATO ============================ -->
-<section id="contato" class="contact dark">
-  <div class="wrap">
-    <div class="eyebrow">Fale conosco</div>
-    <h2>O que você mais quer alcançar com a sua empresa?</h2>
-    <p class="lead" style="margin:0 auto">Uma conversa de 45 minutos com um sócio. Sem compromisso: saímos com uma leitura inicial do seu objetivo e do que o diagnóstico precisaria testar.</p>
-    <div class="actions">
-      <!-- Trocar por e-mail oficial do Workspace quando ativo; alternativa: link de agenda (Google Calendar / Calendly) -->
-      <a class="btn primary" style="background:var(--accent);border-color:var(--accent)" href="mailto:contato@corestrategy360.com.br?subject=Agendar%20conversa%20%E2%80%94%20Core%20Strategy%20360">Agende uma conversa</a>
-      <a class="btn ghost" style="color:var(--paper);border-color:rgba(255,255,255,.5)" href="#produto">Rever o Core Strategy 360</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>© 2026 Core Strategy. Todos os direitos reservados.</div>
-    <div>corestrategy360.com.br · contato@corestrategy360.com.br</div>
-  </div>
-</footer>
-
+</div>
+</div>
 <script>
-/* Seletor de objetivo no hero */
 (function(){
-  const answers={
-    crescer:"Crescer com rentabilidade exige que vendas, operações e finanças cresçam juntas. O diagnóstico mostra onde o crescimento vaza margem — e quais três alavancas movem o resultado primeiro.",
-    margem:"Margem e caixa quase nunca são um problema de uma área só. Lemos preço, custo, capacidade e capital de giro no mesmo painel e priorizamos o que libera caixa mais rápido.",
-    distribuir:"Distribuir resultado de forma sustentável pede previsibilidade: orçamento, governança e indicadores que o acionista confia. Organizamos isso em até três prioridades por ciclo.",
-    transacao:"Sucessão, captação ou venda são marcos. Preparamos a empresa — dados, governança, prioridades executadas — e conduzimos a transação com boutiques de M&A e fundos parceiros. O fee de meta é pago no marco."
-  };
-  const box=document.getElementById('goal-answer');
-  document.querySelectorAll('.goal button').forEach(b=>{
-    b.addEventListener('click',()=>{
-      document.querySelectorAll('.goal button').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      box.textContent=answers[b.dataset.goal];
-    });
+  function fit(){
+    var w=document.documentElement.clientWidth;
+    var d=document.getElementById('site-d'), m=document.getElementById('site-m');
+    try{
+      d.style.zoom = w<1440 ? (w/1440) : 1;
+      m.style.zoom = w/402;
+    }catch(e){}
+  }
+  fit(); window.addEventListener('resize',fit);
+  var btn=document.getElementById('menu-btn'), menu=document.getElementById('menu-m');
+  function setMenu(open){ if(!btn||!menu) return; menu.hidden=!open; btn.setAttribute('aria-expanded',String(open)); btn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu'); }
+  if(btn) btn.addEventListener('click',function(){ setMenu(menu.hidden); });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=a.getAttribute('href').slice(1); if(!id) return;
+    var m=document.getElementById('site-m');
+    var root=(getComputedStyle(m).display!=='none')?m:document.getElementById('site-d');
+    var t=root.querySelector('[id="'+id+'"]'); if(!t) return;
+    e.preventDefault(); setMenu(false);
+    t.scrollIntoView({behavior:'smooth',block:'start'});
   });
 })();
-
-/* Filtro de sócios */
-(function(){
-  const tabs=document.querySelectorAll('.tabs button');
-  const cards=document.querySelectorAll('.partner');
-  tabs.forEach(t=>t.addEventListener('click',()=>{
-    tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');
-    const f=t.dataset.filter;
-    cards.forEach(c=>{c.style.display=(f==='all'||c.dataset.area===f)?'':'none';});
-  }));
-})();
-
-/* Fecha o menu mobile ao clicar */
-document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
 </script>
 </body>
 </html>
